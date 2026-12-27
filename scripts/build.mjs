@@ -2,6 +2,7 @@
 // Every layer is one image in four versions: wide or narrow screen, light or dark.
 import fs from 'node:fs';
 import { terminal, terminalAlt } from './terminal.mjs';
+import { bar, bars, button, history } from './bars.mjs';
 
 const SANS = `-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif`;
 const MONO = `ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace`;
@@ -93,20 +94,38 @@ out('terminal', terminal(false));
 out('terminal-narrow', terminal(true));
 
 const LIVE = 'https://abhinavnagar29.github.io/flexql/';
-const hero = `<a href="${LIVE}"><picture><source media="(max-width: 600px)" srcset="assets/terminal-narrow.svg"><img width="100%" src="assets/terminal.svg" alt="${terminalAlt}"></picture></a>`;
+const drawn = (id, alt, width = ' width="100%"') => `<picture><source media="(max-width: 600px)" srcset="assets/${id}-narrow.svg"><img${width} src="assets/${id}.svg" alt="${alt}"></picture>`;
+const hero = `<a href="${LIVE}">${drawn('terminal', terminalAlt)}</a>`;
+
+const buttons = [
+    ['run', 'Run the terminal', LIVE],
+    ['portfolio', 'Portfolio', 'https://abhinavnagar29.github.io'],
+    ['resume', 'Résumé', 'https://abhinavnagar29.github.io/Abhinav_Nagar_Resume.pdf'],
+    ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/abhinav-nagar-4426a7200'],
+].map(([id, label, url]) => {
+    out(`button-${id}`, button(label, id === 'run'));
+    out(`button-${id}-narrow`, button(label, id === 'run', 140));
+    return `<a href="${url}">${drawn(`button-${id}`, label, '')}</a>`;
+}).join('\n');
+
+// The picture sits beside GitHub's own open/close triangle, so it is slightly narrower than the page.
+const fold = (id, body) => {
+    out(`bar-${id}`, bar(bars[id], false));
+    out(`bar-${id}-narrow`, bar(bars[id], true));
+    return `<details>\n<summary>${drawn(`bar-${id}`, `${bars[id].title}. ${bars[id].sub}.`, ' width="93%" align="middle"')}</summary>\n<br>\n\n${body}\n\n</details>`;
+};
 const part = (name) => fs.readFileSync(new URL(`./${name}.md`, import.meta.url), 'utf8').replaceAll('LIVE_URL', LIVE).trim();
 fs.writeFileSync(new URL('../README.md', import.meta.url), `${hero}
 
+<p align="center">
+${buttons}
+</p>
+
+${part('intro')}
+
+${fold('projects', history)}
+
+${fold('system', `<p>${stack}</p>\n\n${part('stack')}`)}
+
 ${part('words')}
-
-<details>
-<summary><b>Open the whole stack: ten projects, from the model down to the process</b></summary>
-<br>
-<p>${stack}</p>
-
-${part('stack')}
-
-</details>
-
-${part('links')}
 `);

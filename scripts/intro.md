@@ -1,0 +1,1 @@
+That was a recording. **[Run it yourself](LIVE_URL)**: the engine is compiled to WebAssembly, so the database starts inside your browser tab. My [projects](LIVE_URL#projects), [history](LIVE_URL#history) and [skills](LIVE_URL#skills) are tables in it. Load a million rows, `kill -9` it halfway through, and see what comes back.

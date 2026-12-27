@@ -1,5 +1,5 @@
-That was a recording. **[Run it yourself](LIVE_URL)**: the engine is compiled to WebAssembly, so the database starts inside your browser tab. Load a million rows, `kill -9` it halfway through, and see what comes back.
+**I build for the moment things go wrong.** Kill FlexQL mid-write and it rebuilds itself from its log. Send 100 people after the last 9 views of a LinkVault link and exactly 9 get in. Give OmniStream a new model that ranks worse and it rolls itself back.
 
-I'd rather write the storage layout, the gradient or the `fork`/`exec` myself once than treat it as a black box forever. FlexQL, MyTerm and the hand-written two-tower model in OmniStream all started from that.
+**Now:** IndicLens, my M.Tech thesis at IIT Kharagpur with Prof. Ritesh Sarkhel. It puts 4,869 questions about India to language models, to find where a fluent answer is still a wrong one.
 
-**Right now** I'm building IndicLens, my M.Tech thesis, with Prof. Ritesh Sarkhel at IIT Kharagpur. **Next** I'm looking for SDE and ML engineering roles from 2027.
+**Next:** SDE and ML engineering roles from 2027. Most of what I've built is databases, backend systems and applied ML.

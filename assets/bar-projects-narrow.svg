@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 92" width="400" height="92" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"><style>.a{animation:a 1.8s ease-in-out infinite}@keyframes a{50%{transform:translateY(5px)}}@media (prefers-reduced-motion:reduce){.a{animation:none}}</style>
+<rect x="1" y="1" width="398" height="90" rx="12" fill="#ff5a36" stroke="#ff5a36" stroke-width="1.5"/>
+<text x="20" y="41" font-size="21" font-weight="700" fill="#15141b" letter-spacing="-.3">Browse all ten projects</text>
+<text x="20" y="66" font-size="14.5" fill="#3b120a">History, stories, code and demos</text>
+<circle cx="362" cy="46" r="20" fill="#15141b"/><path class="a" d="M354 40l8 8 8-8" fill="none" stroke="#ff5a36" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
