@@ -100,8 +100,6 @@ const hero = `<a href="${LIVE}">${drawn('terminal', terminalAlt)}</a>`;
 const buttons = [
     ['run', 'Run the terminal', LIVE],
     ['portfolio', 'Portfolio', 'https://abhinavnagar29.github.io'],
-    ['resume', 'Résumé', 'https://abhinavnagar29.github.io/Abhinav_Nagar_Resume.pdf'],
-    ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/abhinav-nagar-4426a7200'],
 ].map(([id, label, url]) => {
     out(`button-${id}`, button(label, id === 'run'));
     out(`button-${id}-narrow`, button(label, id === 'run', 140));

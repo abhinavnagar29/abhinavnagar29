@@ -3,8 +3,6 @@
 <p align="center">
 <a href="https://abhinavnagar29.github.io/flexql/"><picture><source media="(max-width: 600px)" srcset="assets/button-run-narrow.svg"><img src="assets/button-run.svg" alt="Run the terminal"></picture></a>
 <a href="https://abhinavnagar29.github.io"><picture><source media="(max-width: 600px)" srcset="assets/button-portfolio-narrow.svg"><img src="assets/button-portfolio.svg" alt="Portfolio"></picture></a>
-<a href="https://abhinavnagar29.github.io/Abhinav_Nagar_Resume.pdf"><picture><source media="(max-width: 600px)" srcset="assets/button-resume-narrow.svg"><img src="assets/button-resume.svg" alt="Résumé"></picture></a>
-<a href="https://www.linkedin.com/in/abhinav-nagar-4426a7200"><picture><source media="(max-width: 600px)" srcset="assets/button-linkedin-narrow.svg"><img src="assets/button-linkedin.svg" alt="LinkedIn"></picture></a>
 </p>
 
 That was a recording. **[Ask it yourself](https://abhinavnagar29.github.io/flexql/#about)**: FlexQL is a database I wrote in C++17, compiled to WebAssembly so it runs inside your browser tab. My [projects](https://abhinavnagar29.github.io/flexql/#projects), [history](https://abhinavnagar29.github.io/flexql/#history) and [skills](https://abhinavnagar29.github.io/flexql/#skills) are tables in it. When you're done, [kill it](https://abhinavnagar29.github.io/flexql/#demo) and watch it rebuild itself from its log.
