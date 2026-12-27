@@ -1,6 +1,7 @@
 // Draws the profile page:  node scripts/build.mjs
 // Every layer is one image in four versions: wide or narrow screen, light or dark.
 import fs from 'node:fs';
+import { terminal, terminalAlt } from './terminal.mjs';
 
 const SANS = `-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif`;
 const MONO = `ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace`;
@@ -44,18 +45,16 @@ const text = (x, y, size, fill, s, extra = '') => `<text x="${x}" y="${y}" font-
 const packet = (x) => `<circle class="p" cx="${x}" cy="0" r="5" fill="#ff5a36"/>`;
 
 function header(t, narrow) {
-    const [w, h] = narrow ? [400, 236] : [846, 216];
+    const [w, h] = narrow ? [400, 146] : [846, 166];
     const x = narrow ? 26 : 42;
     const L = narrow ? 50 : 76;
     const body = narrow
-        ? text(L, 62, 32, t.ink, 'Abhinav Nagar', 'font-weight="700" letter-spacing="-.8"')
-          + text(L, 98, 17, t.muted, 'I learn a system by building') + text(L, 121, 17, t.muted, 'the layer underneath it.')
-          + text(L, 158, 13, t.dim, 'M.Tech CSE, IIT Kharagpur, 2027') + mono(L, 208, 12, '#ff5a36', 'a request goes in here')
-        : text(L, 74, 46, t.ink, 'Abhinav Nagar', 'font-weight="700" letter-spacing="-1.4"')
-          + text(L, 116, 22, t.muted, 'I learn a system by building the layer underneath it.')
-          + text(L, 146, 14.5, t.dim, 'M.Tech CSE, IIT Kharagpur, 2027') + mono(L, 192, 13, '#ff5a36', 'a request goes in here');
-    const y = narrow ? 204 : 188;
-    return frame(w, h, 'Abhinav Nagar. I learn a system by building the layer underneath it. M.Tech CSE, IIT Kharagpur, 2027.',
+        ? text(L, 52, 26, t.ink, 'The whole stack', 'font-weight="700" letter-spacing="-.6"')
+          + text(L, 82, 15, t.muted, 'One project at each layer. Tap to open it.') + mono(L, 122, 12, '#ff5a36', 'a request goes in here')
+        : text(L, 62, 36, t.ink, 'The whole stack', 'font-weight="700" letter-spacing="-1"')
+          + text(L, 96, 18, t.muted, 'One project at each layer. Click any of them to open it.') + mono(L, 142, 13, '#ff5a36', 'a request goes in here');
+    const y = narrow ? 118 : 138;
+    return frame(w, h, 'The whole stack. One project at each layer.',
         motion(0, h) + shape(w, h, t.top, 'top') + `<path d="M${x} ${y}V${h}" stroke="${t.rail}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="7" fill="#ff5a36"/>` + body);
 }
 
@@ -88,7 +87,26 @@ for (const [mode, t] of Object.entries(themes)) for (const narrow of [false, tru
 }
 
 const picture = (id, url, alt) => `<a href="${url}"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/${id}-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/${id}-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/${id}-dark.svg"><img align="top" width="100%" src="assets/${id}-light.svg" alt="${esc(alt)}"></picture></a>`;
-const stack = [picture('top', 'https://abhinavnagar29.github.io', 'Abhinav Nagar. I learn a system by building the layer underneath it. M.Tech CSE, IIT Kharagpur, 2027.'),
+const stack = [picture('top', 'https://abhinavnagar29.github.io', 'The whole stack. One project at each layer.'),
     ...layers.map((l) => picture(l.id, l.url, `${l.layer.toLowerCase()} layer: ${l.name}. ${l.text.join(' ')} ${l.value} ${l.label}.`))].join('');
-const words = fs.readFileSync(new URL('./words.md', import.meta.url), 'utf8');
-fs.writeFileSync(new URL('../README.md', import.meta.url), `<p>${stack}</p>\n\n${words}`);
+out('terminal', terminal(false));
+out('terminal-narrow', terminal(true));
+
+const LIVE = 'https://abhinavnagar29.github.io/flexql/';
+const hero = `<a href="${LIVE}"><picture><source media="(max-width: 600px)" srcset="assets/terminal-narrow.svg"><img width="100%" src="assets/terminal.svg" alt="${terminalAlt}"></picture></a>`;
+const part = (name) => fs.readFileSync(new URL(`./${name}.md`, import.meta.url), 'utf8').replaceAll('LIVE_URL', LIVE).trim();
+fs.writeFileSync(new URL('../README.md', import.meta.url), `${hero}
+
+${part('words')}
+
+<details>
+<summary><b>Open the whole stack: ten projects, from the model down to the process</b></summary>
+<br>
+<p>${stack}</p>
+
+${part('stack')}
+
+</details>
+
+${part('links')}
+`);
