@@ -10,7 +10,7 @@
 That was a recording. **[Ask it yourself](https://abhinavnagar29.github.io/flexql/#about)**: FlexQL is a database I wrote in C++17, compiled to WebAssembly so it runs inside your browser tab. My [projects](https://abhinavnagar29.github.io/flexql/#projects), [history](https://abhinavnagar29.github.io/flexql/#history) and [skills](https://abhinavnagar29.github.io/flexql/#skills) are tables in it. When you're done, [kill it](https://abhinavnagar29.github.io/flexql/#demo) and watch it rebuild itself from its log.
 
 <details>
-<summary><picture><source media="(max-width: 600px)" srcset="assets/bar-projects-narrow.svg"><img width="93%" align="middle" src="assets/bar-projects.svg" alt="Browse all ten projects. My project history, newest first, with the story, code and demo of each one."></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/bar-projects-narrow.svg"><img width="93%" align="middle" src="assets/bar-projects.svg" alt="Browse all projects. My project history, newest first, with the story, code and demo of each one."></picture></summary>
 <br>
 
 | When | Project |

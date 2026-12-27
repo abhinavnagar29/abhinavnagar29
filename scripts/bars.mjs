@@ -17,7 +17,7 @@ export function bar({ title, sub, narrowSub, main }, narrow) {
 <circle cx="${cx}" cy="${cy}" r="20" fill="${main ? DARK : HOT}"/><path class="a" d="M${cx - 8} ${cy - 6}l8 8 8-8" fill="none" stroke="${main ? HOT : DARK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`);
 }
 export const bars = {
-    projects: { title: 'Browse all ten projects', sub: 'My project history, newest first, with the story, code and demo of each one', narrowSub: 'History, stories, code and demos', main: true },
+    projects: { title: 'Browse all projects', sub: 'My project history, newest first, with the story, code and demo of each one', narrowSub: 'History, stories, code and demos', main: true },
     system: { title: 'See them as one system', sub: 'The same projects stacked in layers, from the language model down to the process', narrowSub: 'From the model down to the process' },
 };
 
