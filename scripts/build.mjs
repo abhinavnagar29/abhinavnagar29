@@ -1,6 +1,7 @@
 // Draws the profile page:  node scripts/build.mjs
 // Every layer is one image in four versions: wide or narrow screen, light or dark.
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { terminal, terminalAlt } from './terminal.mjs';
 import { bar, bars, button, history } from './bars.mjs';
 
@@ -128,3 +129,15 @@ ${fold('system', `<p>${stack}</p>\n\n${part('stack')}`)}
 
 ${part('words')}
 `);
+
+// GitHub and browsers keep showing an old image under the same name, so each name carries a hash of its content.
+const dir = new URL('../assets/', import.meta.url), page = new URL('../README.md', import.meta.url);
+const kept = new Set();
+fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace(/assets\/([a-z-]+)\.svg/g, (_, name) => {
+    const svg = fs.readFileSync(new URL(`${name}.svg`, dir));
+    const file = `${name}.${createHash('sha256').update(svg).digest('hex').slice(0, 8)}.svg`;
+    fs.writeFileSync(new URL(file, dir), svg);
+    kept.add(file);
+    return `assets/${file}`;
+}));
+for (const file of fs.readdirSync(dir)) if (file.endsWith('.svg') && !kept.has(file)) fs.unlinkSync(new URL(file, dir));
