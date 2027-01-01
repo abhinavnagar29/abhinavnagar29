@@ -10,6 +10,7 @@ const GH = 'https://github.com/abhinavnagar29';
 
 const layers = [
     { id: 'models', layer: 'MODELS', name: 'IndicLens', url: `${GH}/IndicLens`, text: ['A model can sound fluent about India and still', 'be wrong. My thesis measures the difference.'], value: '4,869', label: 'questions, 9 dimensions', stack: 'Python, vLLM, SLURM', color: '#f43f5e' },
+    { id: 'runtime', layer: 'AI RUNTIME', name: 'Kaven', url: `${GH}/kaven`, text: ['A local AI agent. The code it writes runs in', 'a C sandbox, cut off from network and files.'], value: '53 → 83%', label: 'of 30 agent tasks, same model', stack: 'Python, C, C++', color: '#f8553a' },
     { id: 'agents', layer: 'AGENTS', name: 'Lazy Planner', url: `${GH}/LazyPlanner`, text: ['The model proposes, code executes. Nothing', 'reaches your calendar before a clear yes.'], value: '1 function', label: 'can change a calendar', stack: 'LangGraph, FastAPI', color: '#f97316' },
     { id: 'ranking', layer: 'RANKING', name: 'OmniStream', url: `${GH}/OmniStream`, text: ['A recommender that retrains itself, and rolls', 'back on its own if the new model ranks worse.'], value: '17×', label: 'faster vector search', stack: 'pgvector, Redis, LightGBM', color: '#eab308' },
     { id: 'application', layer: 'APPLICATION', name: 'LinkVault', url: `${GH}/Linkvault`, text: ['Links that expire. Nine views means nine, even', 'when everyone clicks at the same moment.'], value: '100 → 9', label: 'raced for 9 places, 9 got in', stack: 'React, Node.js, PostgreSQL', color: '#22c55e' },

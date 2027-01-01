@@ -21,7 +21,7 @@ export const bars = {
     system: { title: 'See them as one system', sub: 'The same projects stacked in layers, from the language model down to the process', narrowSub: 'From the model down to the process' },
 };
 
-const order = ['IndicLens', 'DermaSense', 'OmniStream', 'SimNet', 'NewsGauge', 'FlexQL', 'Lazy Planner', 'LinkVault', 'SyncText', 'MyTerm'];
+const order = ['Kaven', 'IndicLens', 'DermaSense', 'OmniStream', 'SimNet', 'NewsGauge', 'FlexQL', 'Lazy Planner', 'LinkVault', 'SyncText', 'MyTerm'];
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 export const history = `| When | Project |
 | :-- | :-- |
